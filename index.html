@@ -6,23 +6,23 @@
   <title>WIREDOG ENTERTAINMENT — Wedding DJ Run-of-Show &amp; Client Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #08090b;
       --surface: #111318;
       --surface-elevated: #171a21;
       --input-bg: #0c0e12;
-      --text: #f5f5f4;
-      --text-secondary: #a8a29e;
-      --border: rgba(212, 175, 92, 0.18);
-      --border-focus: #d8b35c;
-      --accent: #d8b35c;
-      --accent-hover: #c59b3e;
+      --text: #f5f3ef;
+      --text-secondary: #b4aea4;
+      --border: rgba(216, 179, 92, 0.2);
+      --border-focus: #dfc073;
+      --accent: #dfc073;
+      --accent-hover: #cfa84d;
       --accent-ink: #141006;
       --success: #10b981;
       --success-ink: #032218;
-      --shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.7);
+      --shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.75);
       --radius-lg: 16px;
       --radius-md: 10px;
     }
@@ -37,13 +37,13 @@
 
     body {
       margin: 0;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 18% 0%, rgba(216, 179, 92, 0.12), transparent 42%),
+        radial-gradient(circle at 18% 0%, rgba(223, 192, 115, 0.13), transparent 44%),
         radial-gradient(circle at 86% 10%, rgba(180, 130, 55, 0.08), transparent 40%),
         var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -52,14 +52,14 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(8, 9, 11, 0.86);
+      background: rgba(8, 9, 11, 0.88);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
       max-width: 980px;
       margin: 0 auto;
-      padding: 0.7rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -74,19 +74,19 @@
     }
 
     .brand-logo {
-      height: 40px;
+      height: 38px;
       width: auto;
-      max-width: 140px;
+      max-width: 135px;
       object-fit: contain;
       border-radius: 6px;
       display: block;
     }
 
     .brand-title {
-      font-family: "Plus Jakarta Sans", sans-serif;
+      font-family: "Cormorant Garamond", Georgia, serif;
       font-weight: 700;
-      font-size: 0.96rem;
-      letter-spacing: -0.01em;
+      font-size: 1.22rem;
+      letter-spacing: 0.02em;
       color: var(--text);
     }
 
@@ -94,19 +94,20 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      min-width: 210px;
+      min-width: 215px;
     }
 
     .progress-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
+      letter-spacing: 0.03em;
       color: var(--text-secondary);
       white-space: nowrap;
     }
 
     .progress-track {
       flex: 1;
-      height: 7px;
+      height: 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       overflow: hidden;
@@ -123,14 +124,14 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
+      padding: 2.1rem 1.25rem 4rem;
     }
 
     .hero {
       background: linear-gradient(145deg, var(--surface-elevated), var(--surface));
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 2rem;
+      padding: 2.1rem;
       margin-bottom: 1.5rem;
       box-shadow: var(--shadow);
       display: flex;
@@ -141,24 +142,24 @@
     }
 
     .hero-copy {
-      flex: 1 1 420px;
+      flex: 1 1 430px;
     }
 
     .hero-logo-box {
       flex: 0 0 auto;
       background: #090a0c;
-      border: 1px solid rgba(216, 179, 92, 0.25);
+      border: 1px solid rgba(223, 192, 115, 0.28);
       border-radius: 12px;
-      padding: 0.65rem 0.9rem;
+      padding: 0.7rem 0.95rem;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .hero-logo {
-      height: 72px;
+      height: 74px;
       width: auto;
-      max-width: 220px;
+      max-width: 225px;
       object-fit: contain;
       border-radius: 6px;
       display: block;
@@ -167,40 +168,42 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.74rem;
+      gap: 0.45rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      background: rgba(216, 179, 92, 0.12);
-      border: 1px solid rgba(216, 179, 92, 0.28);
-      padding: 0.3rem 0.65rem;
+      background: rgba(223, 192, 115, 0.11);
+      border: 1px solid rgba(223, 192, 115, 0.28);
+      padding: 0.32rem 0.72rem;
       border-radius: 999px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
     }
 
     .hero h1 {
-      margin: 0 0 0.5rem;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      margin: 0 0 0.55rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 4.2vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.08;
+      color: var(--text);
     }
 
     .hero p {
       margin: 0;
       color: var(--text-secondary);
-      max-width: 64ch;
-      font-size: 0.98rem;
+      max-width: 62ch;
+      font-size: 0.96rem;
+      font-weight: 400;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.6rem;
+      padding: 1.65rem;
       margin-bottom: 1.35rem;
       box-shadow: var(--shadow);
     }
@@ -210,35 +213,38 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.2rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .card-header h2 {
       margin: 0;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.15rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.01em;
+      color: var(--text);
     }
 
     .step-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--accent);
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
+      gap: 1.05rem;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 1.05rem;
     }
 
     .field {
@@ -247,16 +253,17 @@
     }
 
     label {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: #e7e5e4;
-      margin-bottom: 0.4rem;
+      letter-spacing: 0.01em;
+      color: #eae6df;
+      margin-bottom: 0.42rem;
     }
 
     .hint {
       font-size: 0.76rem;
       color: var(--text-secondary);
-      margin-top: 0.3rem;
+      margin-top: 0.32rem;
     }
 
     input[type="text"],
@@ -264,13 +271,13 @@
     input[type="email"],
     textarea {
       width: 100%;
-      padding: 0.7rem 0.85rem;
+      padding: 0.72rem 0.88rem;
       border-radius: var(--radius-md);
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: var(--input-bg);
       color: var(--text);
-      font-family: inherit;
-      font-size: 0.94rem;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 0.93rem;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -278,7 +285,7 @@
     textarea:focus {
       outline: none;
       border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(216, 179, 92, 0.18);
+      box-shadow: 0 0 0 3px rgba(223, 192, 115, 0.18);
     }
 
     textarea {
@@ -289,24 +296,24 @@
     .checklist-list {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
     .check-row {
       display: flex;
       align-items: flex-start;
       gap: 0.75rem;
-      padding: 0.75rem 0.9rem;
+      padding: 0.8rem 0.95rem;
       border-radius: var(--radius-md);
-      background: rgba(12, 14, 18, 0.65);
+      background: rgba(12, 14, 18, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.08);
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .check-row:hover {
-      border-color: rgba(216, 179, 92, 0.4);
-      background: rgba(23, 26, 33, 0.8);
+      border-color: rgba(223, 192, 115, 0.42);
+      background: rgba(23, 26, 33, 0.82);
     }
 
     .check-row input[type="checkbox"] {
@@ -319,45 +326,167 @@
     }
 
     .badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
+      padding: 0.22rem 0.52rem;
       border-radius: 6px;
-      background: rgba(216, 179, 92, 0.14);
+      background: rgba(223, 192, 115, 0.13);
       color: var(--accent);
       white-space: nowrap;
       margin-top: 0.1rem;
     }
 
     .check-copy {
-      font-size: 0.92rem;
-      color: #e7e5e4;
+      font-size: 0.91rem;
+      color: #eae6df;
       font-weight: 400;
       margin: 0;
       cursor: pointer;
     }
 
-    pre.cue-output {
-      margin: 0;
-      padding: 1.15rem;
-      border-radius: var(--radius-md);
-      background: #050608;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #f5f5f4;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
-      line-height: 1.5;
+    /* Styled Editorial Cue Sheet Card */
+    .cue-sheet-card {
+      background: linear-gradient(180deg, #0d0f14 0%, #090b0e 100%);
+      border: 1px solid rgba(223, 192, 115, 0.3);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .cue-sheet-banner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(223, 192, 115, 0.22);
+    }
+
+    .cue-sheet-brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .cue-sheet-sub {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .cue-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .cue-meta-item {
+      border-left: 2px solid rgba(223, 192, 115, 0.45);
+      padding-left: 0.7rem;
+    }
+
+    .cue-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.15rem;
+    }
+
+    .cue-value {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .cue-section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 1.15rem 0 0.65rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cue-cues-table {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.65rem 1.25rem;
+    }
+
+    .cue-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+    }
+
+    .cue-row-key {
+      color: var(--text-secondary);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .cue-row-val {
+      color: var(--text);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .cue-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .cue-note-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .cue-note-body {
+      font-size: 0.87rem;
+      color: #e7e5e4;
       white-space: pre-wrap;
-      overflow-x: auto;
+      margin-top: 0.25rem;
+    }
+
+    .cue-checklist-preview {
+      margin-top: 0.5rem;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+      color: #d6d3cd;
+    }
+
+    .cue-checklist-preview li {
+      margin-bottom: 0.3rem;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-top: 1.1rem;
+      margin-top: 1.2rem;
     }
 
     button {
@@ -367,10 +496,11 @@
       gap: 0.45rem;
       border: none;
       border-radius: var(--radius-md);
-      padding: 0.78rem 1.25rem;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.92rem;
+      padding: 0.78rem 1.3rem;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 0.9rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
       cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
     }
@@ -396,7 +526,7 @@
     .btn-secondary {
       background: rgba(255, 255, 255, 0.08);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .btn-secondary:hover:not(:disabled) {
@@ -413,8 +543,8 @@
     }
 
     .status-banner {
-      margin-top: 0.85rem;
-      padding: 0.7rem 0.9rem;
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.95rem;
       border-radius: var(--radius-md);
       font-size: 0.88rem;
       font-weight: 500;
@@ -426,8 +556,8 @@
     }
 
     .status-banner.info {
-      background: rgba(216, 179, 92, 0.12);
-      border: 1px solid rgba(216, 179, 92, 0.32);
+      background: rgba(223, 192, 115, 0.12);
+      border: 1px solid rgba(223, 192, 115, 0.32);
       color: #fde68a;
     }
 
@@ -447,7 +577,8 @@
       text-align: center;
       color: var(--text-secondary);
       font-size: 0.82rem;
-      margin-top: 2rem;
+      letter-spacing: 0.04em;
+      margin-top: 2.2rem;
     }
 
     @media print {
@@ -456,17 +587,20 @@
       }
       body {
         background: #ffffff;
-        color: #000000;
+        color: #111111;
       }
       .card.print-target {
         border: none;
         box-shadow: none;
         padding: 0;
       }
-      pre.cue-output {
+      .cue-sheet-card {
         background: #ffffff;
-        color: #000000;
-        border: 1px solid #cbd5e1;
+        color: #111111;
+        border: 1px solid #d4d4d8;
+      }
+      .cue-value, .cue-row-val, .cue-note-body, .cue-checklist-preview {
+        color: #111111;
       }
     }
   </style>
@@ -492,7 +626,7 @@
       <div class="hero-copy">
         <div class="eyebrow">WIREDOG ENTERTAINMENT &bull; Client Music Brief</div>
         <h1>Wedding DJ Checklist &amp; Cue Sheet</h1>
-        <p>Share your key songs, sound and timeline details, dance-floor preferences, and MC notes so your set runs smoothly from ceremony to last dance.</p>
+        <p>Share your key songs, sound and timeline details, dance-floor preferences, and MC notes so your set flows seamlessly from ceremony to last dance.</p>
       </div>
       <div class="hero-logo-box">
         <img src="logo.png" alt="WIREDOG ENTERTAINMENT" class="hero-logo" onerror="this.parentElement.style.display='none'" />
@@ -606,7 +740,69 @@
           <h2>DJ Cue Sheet Preview &amp; Submission</h2>
           <span class="step-pill">Step 5 of 5</span>
         </div>
-        <pre class="cue-output" id="cueSheetBox">Fill out your details above and click "Refresh Cue Sheet" or "Submit to DJ" to generate your run-of-show summary.</pre>
+
+        <div class="cue-sheet-card" id="cueSheetPreview">
+          <div class="cue-sheet-banner">
+            <div>
+              <div class="cue-sheet-brand">WIREDOG ENTERTAINMENT</div>
+              <div class="cue-sheet-sub">Official Wedding Run-of-Show Cue Sheet</div>
+            </div>
+            <div class="cue-value" id="previewDateBadge">Date: TBD</div>
+          </div>
+
+          <div class="cue-meta-grid">
+            <div class="cue-meta-item">
+              <span class="cue-label">Couple</span>
+              <span class="cue-value" id="previewCouple">TBD</span>
+            </div>
+            <div class="cue-meta-item">
+              <span class="cue-label">Venue &amp; Area</span>
+              <span class="cue-value" id="previewVenue">TBD</span>
+            </div>
+            <div class="cue-meta-item">
+              <span class="cue-label">Client Email</span>
+              <span class="cue-value" id="previewEmail">N/A</span>
+            </div>
+            <div class="cue-meta-item">
+              <span class="cue-label">Day-Of Contact</span>
+              <span class="cue-value" id="previewPoc">TBD</span>
+            </div>
+          </div>
+
+          <div class="cue-section-title">Key Music Cues</div>
+          <div class="cue-cues-table">
+            <div class="cue-row"><span class="cue-row-key">Processional</span><span class="cue-row-val" id="previewProcessional">TBD</span></div>
+            <div class="cue-row"><span class="cue-row-key">Recessional</span><span class="cue-row-val" id="previewRecessional">TBD</span></div>
+            <div class="cue-row"><span class="cue-row-key">Grand Entrance</span><span class="cue-row-val" id="previewEntrance">TBD</span></div>
+            <div class="cue-row"><span class="cue-row-key">First Dance</span><span class="cue-row-val" id="previewFirstDance">TBD</span></div>
+            <div class="cue-row"><span class="cue-row-key">Parent Dances</span><span class="cue-row-val" id="previewParentDances">TBD</span></div>
+            <div class="cue-row"><span class="cue-row-key">Cake / Last Dance</span><span class="cue-row-val" id="previewCakeLast">TBD</span></div>
+          </div>
+
+          <div class="cue-section-title">Vibe, Boundaries &amp; MC Direction</div>
+          <div class="cue-notes-grid">
+            <div class="cue-note-box">
+              <span class="cue-label">Cocktail &amp; Dinner Vibe</span>
+              <div class="cue-note-body" id="previewCocktailVibe">None specified</div>
+            </div>
+            <div class="cue-note-box">
+              <span class="cue-label">Must-Play Tracks</span>
+              <div class="cue-note-body" id="previewMustPlay">None specified</div>
+            </div>
+            <div class="cue-note-box">
+              <span class="cue-label">Do-Not-Play List</span>
+              <div class="cue-note-body" id="previewDoNotPlay">None specified</div>
+            </div>
+            <div class="cue-note-box">
+              <span class="cue-label">MC Style &amp; Pronunciations</span>
+              <div class="cue-note-body" id="previewMcNotes">None specified</div>
+            </div>
+          </div>
+
+          <div class="cue-section-title">Prep Checklist Status</div>
+          <ul class="cue-checklist-preview" id="previewChecklist"></ul>
+        </div>
+
         <div class="actions">
           <button type="button" class="btn-primary" onclick="buildCueSheet()">Refresh Cue Sheet</button>
           <button type="button" class="btn-secondary" onclick="copyCueSheet()">Copy Cue Sheet</button>
@@ -623,7 +819,7 @@
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYtxhxH0r8pZuniMndhaG24rnVrtEpzy-4A03KcUsm7naGJ5P1yyitF2UJv7YxtiGpzw/exec";
+    const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
 
     const CHECKLIST_ITEMS = [
       ["Sound", "Confirmed ceremony microphone setup (lapel/handheld) and dedicated power near DJ booth"],
@@ -670,48 +866,86 @@
     function buildCueSheet() {
       updateProgress();
 
-      const checklistLines = CHECKLIST_ITEMS.map(([tag, text], idx) => {
+      const couple = val("couple") || "TBD";
+      const date = val("date") || "TBD";
+      const venue = val("venue") || "TBD";
+      const email = val("clientEmail") || "N/A";
+      const pocName = val("poc") || "TBD";
+      const pocPhone = val("pocPhone");
+      const pocDisplay = pocPhone ? `${pocName} (${pocPhone})` : pocName;
+
+      const processional = val("processional") || "TBD";
+      const recessional = val("recessional") || "TBD";
+      const entrance = val("entrance") || "TBD";
+      const firstDance = val("firstDance") || "TBD";
+      const parentDances = val("parentDances") || "TBD";
+      const cakeLast = val("cakeBouquet") || "TBD";
+
+      const cocktailVibe = val("cocktailVibe") || "None specified";
+      const mustPlay = val("mustPlay") || "None specified";
+      const doNotPlay = val("doNotPlay") || "None specified";
+      const mcNotes = val("mcNotes") || "None specified";
+
+      document.getElementById("previewDateBadge").textContent = `Date: ${date}`;
+      document.getElementById("previewCouple").textContent = couple;
+      document.getElementById("previewVenue").textContent = venue;
+      document.getElementById("previewEmail").textContent = email;
+      document.getElementById("previewPoc").textContent = pocDisplay;
+
+      document.getElementById("previewProcessional").textContent = processional;
+      document.getElementById("previewRecessional").textContent = recessional;
+      document.getElementById("previewEntrance").textContent = entrance;
+      document.getElementById("previewFirstDance").textContent = firstDance;
+      document.getElementById("previewParentDances").textContent = parentDances;
+      document.getElementById("previewCakeLast").textContent = cakeLast;
+
+      document.getElementById("previewCocktailVibe").textContent = cocktailVibe;
+      document.getElementById("previewMustPlay").textContent = mustPlay;
+      document.getElementById("previewDoNotPlay").textContent = doNotPlay;
+      document.getElementById("previewMcNotes").textContent = mcNotes;
+
+      const previewList = document.getElementById("previewChecklist");
+      previewList.innerHTML = "";
+      const plainChecklistLines = CHECKLIST_ITEMS.map(([tag, text], idx) => {
         const checked = document.getElementById(`chk_${idx}`).checked;
+        const li = document.createElement("li");
+        li.textContent = `${checked ? "Completed" : "Pending"} — [${tag}] ${text}`;
+        previewList.appendChild(li);
         return `${checked ? "[x]" : "[ ]"} [${tag}] ${text}`;
       });
 
-      const sheet = [
-        "========================================================",
-        "         WIREDOG ENTERTAINMENT — DJ CUE SHEET           ",
-        "========================================================",
-        `Couple:          ${val("couple") || "TBD"}`,
-        `Wedding Date:    ${val("date") || "TBD"}`,
-        `Venue / Area:    ${val("venue") || "TBD"}`,
-        `Client Email:    ${val("clientEmail") || "N/A"}`,
-        `Day-Of Contact:  ${val("poc") || "TBD"}${val("pocPhone") ? ` (${val("pocPhone")})` : ""}`,
+      return [
+        "WIREDOG ENTERTAINMENT — WEDDING DJ CUE SHEET",
+        `Couple: ${couple}`,
+        `Wedding Date: ${date}`,
+        `Venue / Area: ${venue}`,
+        `Client Email: ${email}`,
+        `Day-Of Contact: ${pocDisplay}`,
         "",
-        "--- KEY CUES -------------------------------------------",
-        `Processional:    ${val("processional") || "TBD"}`,
-        `Recessional:     ${val("recessional") || "TBD"}`,
-        `Grand Entrance:  ${val("entrance") || "TBD"}`,
-        `First Dance:     ${val("firstDance") || "TBD"}`,
-        `Parent Dances:   ${val("parentDances") || "TBD"}`,
-        `Cake / Last:     ${val("cakeBouquet") || "TBD"}`,
+        "Key Music Cues:",
+        `- Processional: ${processional}`,
+        `- Recessional: ${recessional}`,
+        `- Grand Entrance: ${entrance}`,
+        `- First Dance: ${firstDance}`,
+        `- Parent Dances: ${parentDances}`,
+        `- Cake / Last Dance: ${cakeLast}`,
         "",
-        "--- VIBE, BOUNDARIES & MC NOTES ------------------------",
-        `Cocktail/Dinner: ${val("cocktailVibe") || "None specified"}`,
-        `Must-Play:       ${val("mustPlay") || "None specified"}`,
-        `Do-Not-Play:     ${val("doNotPlay") || "None specified"}`,
-        `MC & Names:      ${val("mcNotes") || "None specified"}`,
+        "Vibe, Boundaries & MC Direction:",
+        `- Cocktail & Dinner Vibe: ${cocktailVibe}`,
+        `- Must-Play Tracks: ${mustPlay}`,
+        `- Do-Not-Play List: ${doNotPlay}`,
+        `- MC Style & Pronunciations: ${mcNotes}`,
         "",
-        "--- PREP CHECKLIST STATUS ------------------------------",
-        ...checklistLines
+        "Prep Checklist Status:",
+        ...plainChecklistLines
       ].join("\n");
-
-      document.getElementById("cueSheetBox").textContent = sheet;
-      return sheet;
     }
 
     function copyCueSheet() {
       const sheet = buildCueSheet();
       navigator.clipboard.writeText(sheet).then(
         () => setStatus("Cue sheet copied to clipboard.", "ok"),
-        () => setStatus("Could not copy automatically—select and copy from the box above.", "warn")
+        () => setStatus("Could not copy automatically—use Print / Save PDF or select text above.", "warn")
       );
     }
 
@@ -760,6 +994,7 @@
     });
 
     updateProgress();
+    buildCueSheet();
   </script>
 </body>
 </html>
