@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding DJ Checklist & Cue Sheet</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-text: #082f49;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.65rem;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+    .card h2 {
+      margin: 0 0 0.9rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #e2e8f0;
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input {
+      margin-top: 0.25rem;
+      transform: scale(1.15);
+      accent-color: var(--accent);
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1.15rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+    }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      margin: 0;
+    }
+    .status {
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      color: #86efac;
+      min-height: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Wedding DJ Checklist &amp; Cue Sheet</h1>
+      <p>Fill out your wedding details, check off your prep items, build your cue sheet, and save directly to your DJ's Google Drive sheet.</p>
+    </div>
+
+    <form id="djForm">
+      <div class="card">
+        <h2>1. Event &amp; Day-Of Contacts</h2>
+        <div class="grid">
+          <div>
+            <label for="couple">Couple Names</label>
+            <input id="couple" name="Couple_Names" type="text" placeholder="Jordan & Taylor" required />
+          </div>
+          <div>
+            <label for="date">Wedding Date</label>
+            <input id="date" name="Wedding_Date" type="date" required />
+          </div>
+          <div>
+            <label for="venue">Venue &amp; Room/Area</label>
+            <input id="venue" name="Venue" type="text" placeholder="Harbor View Hall - Ballroom" />
+          </div>
+          <div>
+            <label for="clientEmail">Client Email</label>
+            <input id="clientEmail" name="Client_Email" type="email" placeholder="couple@example.com" />
+          </div>
+          <div>
+            <label for="poc">Day-Of Point of Contact (Planner / Coordinator)</label>
+            <input id="poc" name="Day_Of_Contact" type="text" placeholder="Maya Lin (Coordinator)" />
+          </div>
+          <div>
+            <label for="pocPhone">Day-Of Contact Phone</label>
+            <input id="pocPhone" name="Day_Of_Phone" type="text" placeholder="555-234-5678" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Key Music Cues</h2>
+        <div class="grid">
+          <div>
+            <label for="processional">Ceremony Processional</label>
+            <input id="processional" name="Processional_Song" type="text" placeholder="Song - Artist (cue timestamp if any)" />
+          </div>
+          <div>
+            <label for="recessional">Ceremony Recessional</label>
+            <input id="recessional" name="Recessional_Song" type="text" placeholder="Song - Artist" />
+          </div>
+          <div>
+            <label for="entrance">Grand Entrance</label>
+            <input id="entrance" name="Grand_Entrance_Song" type="text" placeholder="Song - Artist" />
+          </div>
+          <div>
+            <label for="firstDance">First Dance</label>
+            <input id="firstDance" name="First_Dance_Song" type="text" placeholder="Song - Artist (full song or fade at X:XX?)" />
+          </div>
+          <div>
+            <label for="parentDances">Parent / Special Dances</label>
+            <input id="parentDances" name="Parent_Dances" type="text" placeholder="e.g., Father/Daughter, Mother/Son" />
+          </div>
+          <div>
+            <label for="cakeBouquet">Cake Cutting / Last Dance</label>
+            <input id="cakeBouquet" name="Cake_Last_Dance" type="text" placeholder="Cake song & Last Dance song" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Dance Floor Vibe, Do-Not-Play &amp; MC Notes</h2>
+        <div class="grid">
+          <div>
+            <label for="cocktailVibe">Cocktail &amp; Dinner Vibe</label>
+            <textarea id="cocktailVibe" name="Cocktail_Dinner_Vibe" placeholder="Acoustic, Motown, jazzy instrumentals, low-key R&B..."></textarea>
+          </div>
+          <div>
+            <label for="mustPlay">Must-Play Tracks / Dance Floor Starters</label>
+            <textarea id="mustPlay" name="Must_Play" placeholder="Songs that will definitely get your crew moving..."></textarea>
+          </div>
+          <div>
+            <label for="doNotPlay">Do-Not-Play List (Hard No's)</label>
+            <textarea id="doNotPlay" name="Do_Not_Play" placeholder="Genres, line dances, or specific songs to avoid..."></textarea>
+          </div>
+          <div>
+            <label for="mcNotes">MC Style &amp; Name Pronunciations</label>
+            <textarea id="mcNotes" name="MC_And_Pronunciations" placeholder="Hype vs. low-key MC style; phonetic spelling of names..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Client Prep Checklist</h2>
+        <div id="checklistContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2>5. Generated DJ Cue Sheet</h2>
+        <pre id="cueSheetBox">Click "Build Cue Sheet" to preview your formatted DJ run-of-show summary.</pre>
+        <div class="actions">
+          <button type="button" class="btn-secondary" onclick="buildCueSheet()">Build Cue Sheet</button>
+          <button type="button" class="btn-secondary" onclick="copyCueSheet()">Copy Cue Sheet</button>
+          <button type="submit" class="btn-success">Save to Google Drive Sheet</button>
+        </div>
+        <div id="statusMsg" class="status"></div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
+
+    const CHECKLIST_ITEMS = [
+      ["Sound", "Confirmed ceremony mic needs (lapel/handheld) and power outlet locations"],
+      ["Sound", "Confirmed separate zones/volume limits for ceremony, cocktail hour, and reception"],
+      ["Timeline", "Shared reception timeline and confirmed who cues speeches, toasts, and cake cutting"],
+      ["Music", "Selected ceremony processional, recessional, grand entrance, and formal dance tracks"],
+      ["Music", "Shared shared-playlist link (Spotify/Apple Music) plus Do-Not-Play boundaries"],
+      ["MC / VIP", "Provided exact pronunciations for wedding party, parents, and couple names"]
+    ];
+
+    const container = document.getElementById("checklistContainer");
+    CHECKLIST_ITEMS.forEach(([tag, text], idx) => {
+      const row = document.createElement("div");
+      row.className = "check-item";
+      row.innerHTML = `
+        <input type="checkbox" id="chk_${idx}" name="Checklist_Completed" value="${text}" />
+        <span class="tag">${tag}</span>
+        <label for="chk_${idx}" style="margin:0; font-weight:400; cursor:pointer;">${text}</label>
+      `;
+      container.appendChild(row);
+    });
+
+    function val(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function buildCueSheet() {
+      const checkedLines = CHECKLIST_ITEMS.map(([tag, text], idx) => {
+        const isChecked = document.getElementById(`chk_${idx}`).checked;
+        return `${isChecked ? "[x]" : "[ ]"} [${tag}] ${text}`;
+      });
+
+      const sheet = [
+        "================ WEDDING DJ CUE SHEET ================",
+        `Couple:        ${val("couple") || "TBD"}`,
+        `Date:          ${val("date") || "TBD"}`,
+        `Venue:         ${val("venue") || "TBD"}`,
+        `Client Email:  ${val("clientEmail") || "N/A"}`,
+        `Day-Of POC:    ${val("poc") || "TBD"} ${val("pocPhone") ? "(" + val("pocPhone") + ")" : ""}`,
+        "",
+        "--- KEY CUES ---",
+        `Processional:  ${val("processional") || "TBD"}`,
+        `Recessional:   ${val("recessional") || "TBD"}`,
+        `Grand Ent.:    ${val("entrance") || "TBD"}`,
+        `First Dance:   ${val("firstDance") || "TBD"}`,
+        `Parent Dances: ${val("parentDances") || "TBD"}`,
+        `Cake / Last:   ${val("cakeBouquet") || "TBD"}`,
+        "",
+        "--- VIBE & NOTES ---",
+        `Cocktail/Din.: ${val("cocktailVibe") || "None"}`,
+        `Must-Play:     ${val("mustPlay") || "None"}`,
+        `Do-Not-Play:   ${val("doNotPlay") || "None"}`,
+        `MC / Names:    ${val("mcNotes") || "None"}`,
+        "",
+        "--- CHECKLIST ---",
+        ...checkedLines
+      ].join("\n");
+
+      document.getElementById("cueSheetBox").textContent = sheet;
+      return sheet;
+    }
+
+    function copyCueSheet() {
+      const sheet = buildCueSheet();
+      navigator.clipboard.writeText(sheet).then(() => {
+        document.getElementById("statusMsg").textContent = "Copied cue sheet to clipboard.";
+      });
+    }
+
+    document.getElementById("djForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("statusMsg");
+
+      if (!APPS_SCRIPT_URL.includes("/macros/s/")) {
+        statusEl.textContent = "Paste your deployed Google Apps Script URL into APPS_SCRIPT_URL first.";
+        return;
+      }
+
+      const cueSheet = buildCueSheet();
+      const payload = {
+        Couple_Names: val("couple"),
+        Wedding_Date: val("date"),
+        Venue: val("venue"),
+        Client_Email: val("clientEmail"),
+        Day_Of_Contact: val("poc"),
+        Day_Of_Phone: val("pocPhone"),
+        Processional_Song: val("processional"),
+        Recessional_Song: val("recessional"),
+        Grand_Entrance_Song: val("entrance"),
+        First_Dance_Song: val("firstDance"),
+        Must_Play: val("mustPlay"),
+        Do_Not_Play: val("doNotPlay"),
+        Full_Cue_Sheet: cueSheet
+      };
+
+      statusEl.textContent = "Saving to your Google Drive sheet...";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = "Saved to Google Drive. Check your Google Sheet for the new row.";
+      } catch (err) {
+        statusEl.textContent = "Could not reach Google Apps Script. Check your deployment URL.";
+      }
+    });
+  </script>
+</body>
+</html>
