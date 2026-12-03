@@ -3,27 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding DJ Run-of-Show &amp; Client Portal</title>
+  <title>WIREDOG ENTERTAINMENT — Wedding DJ Run-of-Show &amp; Client Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-elevated: #162033;
-      --input-bg: #0b101b;
-      --text: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-focus: #38bdf8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --accent-ink: #041524;
-      --gold: #f59e0b;
+      --bg: #08090b;
+      --surface: #111318;
+      --surface-elevated: #171a21;
+      --input-bg: #0c0e12;
+      --text: #f5f5f4;
+      --text-secondary: #a8a29e;
+      --border: rgba(212, 175, 92, 0.18);
+      --border-focus: #d8b35c;
+      --accent: #d8b35c;
+      --accent-hover: #c59b3e;
+      --accent-ink: #141006;
       --success: #10b981;
       --success-ink: #032218;
-      --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.7);
       --radius-lg: 16px;
       --radius-md: 10px;
     }
@@ -40,8 +39,8 @@
       margin: 0;
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(245, 158, 11, 0.08), transparent 38%),
+        radial-gradient(circle at 18% 0%, rgba(216, 179, 92, 0.12), transparent 42%),
+        radial-gradient(circle at 86% 10%, rgba(180, 130, 55, 0.08), transparent 40%),
         var(--bg);
       color: var(--text);
       line-height: 1.55;
@@ -53,14 +52,14 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(9, 13, 22, 0.82);
+      background: rgba(8, 9, 11, 0.86);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
       max-width: 980px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 0.7rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,24 +70,24 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.01em;
+      gap: 0.85rem;
     }
 
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--accent), #2563eb);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }
 
     .progress-wrap {
@@ -109,7 +108,7 @@
       flex: 1;
       height: 7px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.18);
+      background: rgba(255, 255, 255, 0.12);
       overflow: hidden;
     }
 
@@ -134,19 +133,48 @@
       padding: 2rem;
       margin-bottom: 1.5rem;
       box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      flex: 1 1 420px;
+    }
+
+    .hero-logo-box {
+      flex: 0 0 auto;
+      background: #090a0c;
+      border: 1px solid rgba(216, 179, 92, 0.25);
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo {
+      height: 72px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(216, 179, 92, 0.12);
+      border: 1px solid rgba(216, 179, 92, 0.28);
       padding: 0.3rem 0.65rem;
       border-radius: 999px;
       margin-bottom: 0.85rem;
@@ -155,7 +183,7 @@
     .hero h1 {
       margin: 0 0 0.5rem;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.15;
@@ -164,7 +192,7 @@
     .hero p {
       margin: 0;
       color: var(--text-secondary);
-      max-width: 66ch;
+      max-width: 64ch;
       font-size: 0.98rem;
     }
 
@@ -184,7 +212,7 @@
       gap: 1rem;
       margin-bottom: 1.15rem;
       padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .card-header h2 {
@@ -198,7 +226,7 @@
     .step-pill {
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--text-secondary);
+      color: var(--accent);
     }
 
     .grid-2 {
@@ -221,7 +249,7 @@
     label {
       font-size: 0.84rem;
       font-weight: 600;
-      color: #e2e8f0;
+      color: #e7e5e4;
       margin-bottom: 0.4rem;
     }
 
@@ -238,7 +266,7 @@
       width: 100%;
       padding: 0.7rem 0.85rem;
       border-radius: var(--radius-md);
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: var(--input-bg);
       color: var(--text);
       font-family: inherit;
@@ -250,7 +278,7 @@
     textarea:focus {
       outline: none;
       border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 3px rgba(216, 179, 92, 0.18);
     }
 
     textarea {
@@ -270,15 +298,15 @@
       gap: 0.75rem;
       padding: 0.75rem 0.9rem;
       border-radius: var(--radius-md);
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(12, 14, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .check-row:hover {
-      border-color: rgba(56, 189, 248, 0.35);
-      background: rgba(30, 41, 59, 0.55);
+      border-color: rgba(216, 179, 92, 0.4);
+      background: rgba(23, 26, 33, 0.8);
     }
 
     .check-row input[type="checkbox"] {
@@ -297,7 +325,7 @@
       text-transform: uppercase;
       padding: 0.2rem 0.5rem;
       border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(216, 179, 92, 0.14);
       color: var(--accent);
       white-space: nowrap;
       margin-top: 0.1rem;
@@ -305,7 +333,7 @@
 
     .check-copy {
       font-size: 0.92rem;
-      color: #e2e8f0;
+      color: #e7e5e4;
       font-weight: 400;
       margin: 0;
       cursor: pointer;
@@ -315,9 +343,9 @@
       margin: 0;
       padding: 1.15rem;
       border-radius: var(--radius-md);
-      background: #050811;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      color: #e2e8f0;
+      background: #050608;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f5f5f4;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.85rem;
       line-height: 1.5;
@@ -363,17 +391,16 @@
 
     .btn-primary:hover:not(:disabled) {
       background: var(--accent-hover);
-      color: #ffffff;
     }
 
     .btn-secondary {
-      background: rgba(148, 163, 184, 0.14);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: rgba(148, 163, 184, 0.24);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .btn-submit {
@@ -399,9 +426,9 @@
     }
 
     .status-banner.info {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #bae6fd;
+      background: rgba(216, 179, 92, 0.12);
+      border: 1px solid rgba(216, 179, 92, 0.32);
+      color: #fde68a;
     }
 
     .status-banner.ok {
@@ -448,8 +475,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-mark">DJ</span>
-        <span>Wedding Run-of-Show Portal</span>
+        <img src="logo.png" alt="WIREDOG ENTERTAINMENT logo" class="brand-logo" onerror="this.style.display='none'" />
+        <span class="brand-title">Wedding Run-of-Show Portal</span>
       </div>
       <div class="progress-wrap" aria-live="polite">
         <span class="progress-label" id="progressText">0 / 6 Prep Items</span>
@@ -462,9 +489,14 @@
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">Client Music &amp; Timeline Brief</div>
-      <h1>Wedding DJ Checklist &amp; Cue Sheet</h1>
-      <p>Share your key songs, sound and timeline details, dance-floor preferences, and MC notes so your set runs smoothly from ceremony to last dance.</p>
+      <div class="hero-copy">
+        <div class="eyebrow">WIREDOG ENTERTAINMENT &bull; Client Music Brief</div>
+        <h1>Wedding DJ Checklist &amp; Cue Sheet</h1>
+        <p>Share your key songs, sound and timeline details, dance-floor preferences, and MC notes so your set runs smoothly from ceremony to last dance.</p>
+      </div>
+      <div class="hero-logo-box">
+        <img src="logo.png" alt="WIREDOG ENTERTAINMENT" class="hero-logo" onerror="this.parentElement.style.display='none'" />
+      </div>
     </section>
 
     <form id="djForm">
@@ -586,12 +618,12 @@
     </form>
 
     <footer>
-      Wedding DJ Run-of-Show Portal &bull; Built for smooth cues and zero day-of guesswork
+      WIREDOG ENTERTAINMENT &bull; Wedding DJ Run-of-Show Portal
     </footer>
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYtxhxH0r8pZuniMndhaG24rnVrtEpzy-4A03KcUsm7naGJ5P1yyitF2UJv7YxtiGpzw/exec";
+    const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
 
     const CHECKLIST_ITEMS = [
       ["Sound", "Confirmed ceremony microphone setup (lapel/handheld) and dedicated power near DJ booth"],
@@ -599,3 +631,135 @@
       ["Timeline", "Shared reception timeline and confirmed who cues toasts, speeches, and cake cutting"],
       ["Music", "Selected key songs for ceremony, grand entrance, formal dances, and last dance"],
       ["Music", "Shared must-play inspiration along with strict do-not-play boundaries"],
+      ["MC / VIP", "Provided exact pronunciations for couple, parents, wedding party, and toast speakers"]
+    ];
+
+    const checklistContainer = document.getElementById("checklistContainer");
+    CHECKLIST_ITEMS.forEach(([tag, text], idx) => {
+      const row = document.createElement("label");
+      row.className = "check-row";
+      row.setAttribute("for", `chk_${idx}`);
+      row.innerHTML = `
+        <input type="checkbox" id="chk_${idx}" name="Checklist_Completed" value="${text}" onchange="updateProgress()" />
+        <span class="badge">${tag}</span>
+        <span class="check-copy">${text}</span>
+      `;
+      checklistContainer.appendChild(row);
+    });
+
+    function val(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function setStatus(message, type = "info") {
+      const banner = document.getElementById("statusBanner");
+      banner.textContent = message;
+      banner.className = `status-banner show ${type}`;
+    }
+
+    function updateProgress() {
+      const total = CHECKLIST_ITEMS.length;
+      const done = CHECKLIST_ITEMS.reduce((acc, _, idx) => {
+        return acc + (document.getElementById(`chk_${idx}`).checked ? 1 : 0);
+      }, 0);
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progressText").textContent = `${done} / ${total} Prep Items`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function buildCueSheet() {
+      updateProgress();
+
+      const checklistLines = CHECKLIST_ITEMS.map(([tag, text], idx) => {
+        const checked = document.getElementById(`chk_${idx}`).checked;
+        return `${checked ? "[x]" : "[ ]"} [${tag}] ${text}`;
+      });
+
+      const sheet = [
+        "========================================================",
+        "         WIREDOG ENTERTAINMENT — DJ CUE SHEET           ",
+        "========================================================",
+        `Couple:          ${val("couple") || "TBD"}`,
+        `Wedding Date:    ${val("date") || "TBD"}`,
+        `Venue / Area:    ${val("venue") || "TBD"}`,
+        `Client Email:    ${val("clientEmail") || "N/A"}`,
+        `Day-Of Contact:  ${val("poc") || "TBD"}${val("pocPhone") ? ` (${val("pocPhone")})` : ""}`,
+        "",
+        "--- KEY CUES -------------------------------------------",
+        `Processional:    ${val("processional") || "TBD"}`,
+        `Recessional:     ${val("recessional") || "TBD"}`,
+        `Grand Entrance:  ${val("entrance") || "TBD"}`,
+        `First Dance:     ${val("firstDance") || "TBD"}`,
+        `Parent Dances:   ${val("parentDances") || "TBD"}`,
+        `Cake / Last:     ${val("cakeBouquet") || "TBD"}`,
+        "",
+        "--- VIBE, BOUNDARIES & MC NOTES ------------------------",
+        `Cocktail/Dinner: ${val("cocktailVibe") || "None specified"}`,
+        `Must-Play:       ${val("mustPlay") || "None specified"}`,
+        `Do-Not-Play:     ${val("doNotPlay") || "None specified"}`,
+        `MC & Names:      ${val("mcNotes") || "None specified"}`,
+        "",
+        "--- PREP CHECKLIST STATUS ------------------------------",
+        ...checklistLines
+      ].join("\n");
+
+      document.getElementById("cueSheetBox").textContent = sheet;
+      return sheet;
+    }
+
+    function copyCueSheet() {
+      const sheet = buildCueSheet();
+      navigator.clipboard.writeText(sheet).then(
+        () => setStatus("Cue sheet copied to clipboard.", "ok"),
+        () => setStatus("Could not copy automatically—select and copy from the box above.", "warn")
+      );
+    }
+
+    document.getElementById("djForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById("submitBtn");
+      const cueSheet = buildCueSheet();
+
+      if (!APPS_SCRIPT_URL.includes("/macros/s/")) {
+        setStatus("Cue sheet generated locally. Paste your Google Apps Script /exec URL into APPS_SCRIPT_URL to save to Google Sheets.", "warn");
+        return;
+      }
+
+      const payload = {
+        Couple_Names: val("couple"),
+        Wedding_Date: val("date"),
+        Venue: val("venue"),
+        Client_Email: val("clientEmail"),
+        Day_Of_Contact: val("poc"),
+        Day_Of_Phone: val("pocPhone"),
+        Processional_Song: val("processional"),
+        Recessional_Song: val("recessional"),
+        Grand_Entrance_Song: val("entrance"),
+        First_Dance_Song: val("firstDance"),
+        Must_Play: val("mustPlay"),
+        Do_Not_Play: val("doNotPlay"),
+        Full_Cue_Sheet: cueSheet
+      };
+
+      submitBtn.disabled = true;
+      setStatus("Submitting cue sheet to your DJ's Google Drive sheet...", "info");
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        setStatus("Submitted! Your checklist and cue sheet have been sent to the Google Sheet.", "ok");
+      } catch (err) {
+        setStatus("Submission failed—verify your Google Apps Script deployment URL and permissions.", "warn");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
