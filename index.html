@@ -22,6 +22,7 @@
       --accent-ink: #141006;
       --success: #10b981;
       --success-ink: #032218;
+      --warn: #f59e0b;
       --shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.75);
       --radius-lg: 16px;
       --radius-md: 10px;
@@ -90,11 +91,29 @@
       color: var(--text);
     }
 
+    .meters {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .readiness-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(223, 192, 115, 0.35);
+      background: rgba(223, 192, 115, 0.12);
+      color: var(--accent);
+    }
+
     .progress-wrap {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      min-width: 215px;
+      min-width: 195px;
     }
 
     .progress-label {
@@ -196,7 +215,6 @@
       color: var(--text-secondary);
       max-width: 62ch;
       font-size: 0.96rem;
-      font-weight: 400;
     }
 
     .card {
@@ -345,6 +363,56 @@
       font-weight: 400;
       margin: 0;
       cursor: pointer;
+    }
+
+    /* Readiness Algorithm Panel */
+    .readiness-box {
+      background: rgba(12, 14, 18, 0.72);
+      border: 1px solid rgba(223, 192, 115, 0.24);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .readiness-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .readiness-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .readiness-score-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .flags-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+      color: #fde68a;
+    }
+
+    .flags-list li {
+      margin-bottom: 0.28rem;
+    }
+
+    .flags-clear {
+      margin: 0.45rem 0 0;
+      font-size: 0.86rem;
+      color: #a7f3d0;
     }
 
     /* Styled Editorial Cue Sheet Card */
@@ -612,10 +680,13 @@
         <img src="logo.png" alt="WIREDOG ENTERTAINMENT logo" class="brand-logo" onerror="this.style.display='none'" />
         <span class="brand-title">Wedding Run-of-Show Portal</span>
       </div>
-      <div class="progress-wrap" aria-live="polite">
-        <span class="progress-label" id="progressText">0 / 6 Prep Items</span>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
+      <div class="meters">
+        <span class="readiness-pill" id="topbarReadiness">Readiness: 0%</span>
+        <div class="progress-wrap" aria-live="polite">
+          <span class="progress-label" id="progressText">0 / 8 Prep Items</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -626,7 +697,7 @@
       <div class="hero-copy">
         <div class="eyebrow">WIREDOG ENTERTAINMENT &bull; Client Music Brief</div>
         <h1>Wedding DJ Checklist &amp; Cue Sheet</h1>
-        <p>Share your key songs, sound and timeline details, dance-floor preferences, and MC notes so your set flows seamlessly from ceremony to last dance.</p>
+        <p>Plan your ceremony and reception cues, sound and timeline logistics, crowd vibe, and MC notes in one place—with real-time readiness scoring and an instant run-of-show cue sheet.</p>
       </div>
       <div class="hero-logo-box">
         <img src="logo.png" alt="WIREDOG ENTERTAINMENT" class="hero-logo" onerror="this.parentElement.style.display='none'" />
@@ -658,7 +729,7 @@
           </div>
           <div class="field">
             <label for="poc">Day-Of Point of Contact</label>
-            <input id="poc" name="Day_Of_Contact" type="text" placeholder="Planner or Coordinator name" />
+            <input id="poc" name="Day_Of_Contact" type="text" placeholder="Planner, coordinator, or family lead" />
           </div>
           <div class="field">
             <label for="pocPhone">Day-Of Contact Phone</label>
@@ -675,7 +746,7 @@
         <div class="grid-3">
           <div class="field">
             <label for="processional">Ceremony Processional</label>
-            <input id="processional" name="Processional_Song" type="text" placeholder="Artist — Song (optional cue time)" />
+            <input id="processional" name="Processional_Song" type="text" placeholder="Artist — Song (cue timestamp if any)" />
           </div>
           <div class="field">
             <label for="recessional">Ceremony Recessional</label>
@@ -687,7 +758,7 @@
           </div>
           <div class="field">
             <label for="firstDance">First Dance</label>
-            <input id="firstDance" name="First_Dance_Song" type="text" placeholder="Artist — Song (full or fade cue?)" />
+            <input id="firstDance" name="First_Dance_Song" type="text" placeholder="Artist — Song (full song or fade cue?)" />
           </div>
           <div class="field">
             <label for="parentDances">Parent &amp; Special Dances</label>
@@ -708,28 +779,28 @@
         <div class="grid-2">
           <div class="field">
             <label for="cocktailVibe">Cocktail Hour &amp; Dinner Vibe</label>
-            <textarea id="cocktailVibe" name="Cocktail_Dinner_Vibe" placeholder="Warm acoustic, Motown, soul, low-key house, instrumental jazz..."></textarea>
-            <span class="hint">Helps set background energy before the dance floor opens.</span>
+            <textarea id="cocktailVibe" name="Cocktail_Dinner_Vibe" placeholder="Acoustic, Motown, soul, low-key house, instrumental jazz, or background tempo..."></textarea>
+            <span class="hint">Sets the room's energy before formal events and open dancing.</span>
           </div>
           <div class="field">
             <label for="mustPlay">Must-Play Tracks &amp; Dance Floor Starters</label>
-            <textarea id="mustPlay" name="Must_Play" placeholder="Key songs or genres your guests love..."></textarea>
-            <span class="hint">List specific tracks or share a playlist link with notes.</span>
+            <textarea id="mustPlay" name="Must_Play" placeholder="Key songs, eras, or playlist links that get your crew moving..."></textarea>
+            <span class="hint">Highlight must-plays and crowd favorites rather than locking every single song.</span>
           </div>
           <div class="field">
             <label for="doNotPlay">Do-Not-Play List (Strict Avoids)</label>
-            <textarea id="doNotPlay" name="Do_Not_Play" placeholder="Specific songs, artists, line dances, or genres to skip..."></textarea>
+            <textarea id="doNotPlay" name="Do_Not_Play" placeholder="Specific songs, artists, line dances, or genres to strictly avoid..."></textarea>
           </div>
           <div class="field">
             <label for="mcNotes">MC Style &amp; Name Pronunciations</label>
-            <textarea id="mcNotes" name="MC_And_Pronunciations" placeholder="Phonetic spelling of names, wedding party titles, and mic energy level..."></textarea>
+            <textarea id="mcNotes" name="MC_And_Pronunciations" placeholder="Phonetic spelling of names, titles, toast order, and hype vs. understated MC style..."></textarea>
           </div>
         </div>
       </section>
 
       <section class="card">
         <div class="card-header">
-          <h2>Wedding Prep Checklist</h2>
+          <h2>Wedding DJ Prep Checklist</h2>
           <span class="step-pill">Step 4 of 5</span>
         </div>
         <div class="checklist-list" id="checklistContainer"></div>
@@ -737,8 +808,16 @@
 
       <section class="card print-target">
         <div class="card-header">
-          <h2>DJ Cue Sheet Preview &amp; Submission</h2>
+          <h2>Readiness Score, Cue Sheet Preview &amp; Submission</h2>
           <span class="step-pill">Step 5 of 5</span>
+        </div>
+
+        <div class="readiness-box" aria-live="polite">
+          <div class="readiness-top">
+            <h3 class="readiness-title">Weighted Cue &amp; Readiness Check</h3>
+            <span class="readiness-score-num" id="readinessDetail">0% Ready</span>
+          </div>
+          <ul class="flags-list" id="readinessFlags"></ul>
         </div>
 
         <div class="cue-sheet-card" id="cueSheetPreview">
@@ -819,15 +898,17 @@
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYtxhxH0r8pZuniMndhaG24rnVrtEpzy-4A03KcUsm7naGJ5P1yyitF2UJv7YxtiGpzw/exec";
+    const APPS_SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL";
 
     const CHECKLIST_ITEMS = [
-      ["Sound", "Confirmed ceremony microphone setup (lapel/handheld) and dedicated power near DJ booth"],
-      ["Sound", "Confirmed sound zones, outdoor/indoor rules, and any venue volume limits"],
-      ["Timeline", "Shared reception timeline and confirmed who cues toasts, speeches, and cake cutting"],
-      ["Music", "Selected key songs for ceremony, grand entrance, formal dances, and last dance"],
-      ["Music", "Shared must-play inspiration along with strict do-not-play boundaries"],
-      ["MC / VIP", "Provided exact pronunciations for couple, parents, wedding party, and toast speakers"]
+      ["Logistics", "Confirmed load-in time, dedicated power outlet, and shaded/covered booth space"],
+      ["Sound", "Confirmed ceremony microphone needs (lapel/handheld) and officiant/vow audio plan"],
+      ["Sound", "Confirmed indoor/outdoor sound zones, transitions, and venue volume limits"],
+      ["Timeline", "Shared reception run-of-show and confirmed who cues toasts, speeches, and cake cutting"],
+      ["Cues", "Selected ceremony processional, recessional, grand entrance, formal dances, and last dance"],
+      ["Vibe", "Shared cocktail/dinner energy and curated must-play inspiration or playlist notes"],
+      ["Boundaries", "Confirmed strict Do-Not-Play list and whether guest song requests are welcome"],
+      ["MC / VIP", "Provided phonetic name pronunciations, titles, and MC energy preferences"]
     ];
 
     const checklistContainer = document.getElementById("checklistContainer");
@@ -836,7 +917,7 @@
       row.className = "check-row";
       row.setAttribute("for", `chk_${idx}`);
       row.innerHTML = `
-        <input type="checkbox" id="chk_${idx}" name="Checklist_Completed" value="${text}" onchange="updateProgress()" />
+        <input type="checkbox" id="chk_${idx}" name="Checklist_Completed" value="${text}" onchange="buildCueSheet()" />
         <span class="badge">${tag}</span>
         <span class="check-copy">${text}</span>
       `;
@@ -863,8 +944,67 @@
       document.getElementById("progressFill").style.width = `${pct}%`;
     }
 
+    function evaluateDjReadiness() {
+      const checks = [
+        { weight: 15, done: Boolean(val("couple")) },
+        { weight: 15, done: Boolean(val("date")) },
+        { weight: 15, done: Boolean(val("poc") || val("pocPhone")) },
+        { weight: 10, done: Boolean(val("processional")) },
+        { weight: 10, done: Boolean(val("entrance")) },
+        { weight: 10, done: Boolean(val("firstDance")) },
+        { weight: 10, done: Boolean(val("mustPlay") || val("cocktailVibe")) },
+        { weight: 8, done: Boolean(val("doNotPlay")) },
+        { weight: 7, done: Boolean(val("mcNotes")) }
+      ];
+
+      const totalWeight = checks.reduce((sum, item) => sum + item.weight, 0);
+      const earnedWeight = checks.reduce((sum, item) => sum + (item.done ? item.weight : 0), 0);
+      const score = Math.round((earnedWeight / totalWeight) * 100);
+
+      const flags = [];
+      if (!val("couple") || !val("date")) {
+        flags.push("Add couple names and the wedding date to anchor the run-of-show.");
+      }
+      if (!val("poc") && !val("pocPhone")) {
+        flags.push("Add a day-of planner, coordinator, or contact phone so timeline cues stay synchronized.");
+      }
+      if (val("entrance") && !val("mcNotes")) {
+        flags.push("Grand Entrance song is set—add phonetic name pronunciations and titles in MC Notes.");
+      }
+      if (!val("doNotPlay")) {
+        flags.push("No Do-Not-Play list entered—confirm whether guests can request any track or genre.");
+      }
+      if (!val("mustPlay") && !val("cocktailVibe")) {
+        flags.push("Add cocktail/dinner vibe or must-play tracks so the DJ can tailor room energy.");
+      }
+
+      return { score, flags };
+    }
+
+    function renderReadiness(readiness) {
+      document.getElementById("topbarReadiness").textContent = `Readiness: ${readiness.score}%`;
+      document.getElementById("readinessDetail").textContent = `${readiness.score}% Cue & Prep Readiness`;
+
+      const flagsEl = document.getElementById("readinessFlags");
+      flagsEl.innerHTML = "";
+
+      if (readiness.flags.length === 0) {
+        flagsEl.className = "flags-clear";
+        flagsEl.innerHTML = "All key day-of cues, boundaries, and contact details look solid.";
+      } else {
+        flagsEl.className = "flags-list";
+        readiness.flags.forEach((msg) => {
+          const li = document.createElement("li");
+          li.textContent = msg;
+          flagsEl.appendChild(li);
+        });
+      }
+    }
+
     function buildCueSheet() {
       updateProgress();
+      const readiness = evaluateDjReadiness();
+      renderReadiness(readiness);
 
       const couple = val("couple") || "TBD";
       const date = val("date") || "TBD";
@@ -916,6 +1056,7 @@
 
       return [
         "WIREDOG ENTERTAINMENT — WEDDING DJ CUE SHEET",
+        `Readiness Score: ${readiness.score}%`,
         `Couple: ${couple}`,
         `Wedding Date: ${date}`,
         `Venue / Area: ${venue}`,
@@ -948,6 +1089,8 @@
         () => setStatus("Could not copy automatically—use Print / Save PDF or select text above.", "warn")
       );
     }
+
+    document.getElementById("djForm").addEventListener("input", buildCueSheet);
 
     document.getElementById("djForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -993,7 +1136,6 @@
       }
     });
 
-    updateProgress();
     buildCueSheet();
   </script>
 </body>
